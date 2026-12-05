@@ -1,7 +1,5 @@
 # 导出排序 — 示例
 
-**模块文件**
-
 **Good**
 
 ```ts
@@ -24,28 +22,4 @@ export function useDevicePassword() {
 export const REQUIRE_VERIFY_KEY: InjectionKey<RequireVerifyFn> = Symbol('requireVerify')
 ```
 
-**桶文件（index.ts）**
-
-**Good**
-
-```ts
-export * as authApi from './modules/auth'
-export * as deviceApi from './modules/device'
-
-export { executeCommand } from './execute-command'
-export * from './common'
-
-export type { LoginResult, UserProfile } from './types/auth'
-export type { DeviceItem, Device } from './types/device'
-```
-
-**Bad**
-
-```ts
-export type { LoginResult } from './types/auth'
-export * as authApi from './modules/auth'
-export { executeCommand } from './execute-command'
-export type { DeviceItem } from './types/device'
-export * as deviceApi from './modules/device'
-export * from './common'
-```
+项目禁止桶导出，因此不存在桶文件的再导出排序。所有导出都在定义文件里按上面的顺序排列。

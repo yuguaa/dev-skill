@@ -3,18 +3,18 @@
 **Good**
 
 ```ts
-import { authApi, deviceApi } from '@/api'
+import { authApi } from '@/api/modules/auth'
+import { deviceApi } from '@/api/modules/device'
 
 authApi.login(params)
 deviceApi.getDeviceList()
 ```
 
-**Bad**
+**Bad — 从聚合入口导入**
 
 ```ts
-import { login } from '@/api/modules/auth'
-import { getDeviceList } from '@/api/modules/device'
+import { authApi, deviceApi } from '@/api'
 
-login(params)
-getDeviceList()
+authApi.login(params)
+deviceApi.getDeviceList()
 ```

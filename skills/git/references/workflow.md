@@ -44,11 +44,27 @@ Common interactive rebase commands:
 
 Never rebase commits that have been pushed to a shared branch and others have based work on. Rebase rewrites history — if someone else has those commits, it will cause divergence.
 
-### PR Merge Strategy
+### 合并策略：squash merge
 
-Use squash merge or rebase merge when merging PRs into main:
-- **Squash merge**: all commits become one clean commit on main — good for small features/fixes
-- **Rebase merge**: preserves the full (cleaned-up) commit history — good when individual commits tell a meaningful story
+功能分支合并到 `main` 时一律使用 squash merge：一个分支对应 `main` 上的一个提交，不产生 merge commit，也不把分支上的过程提交带进 `main`。
+
+本地合并：
+
+```bash
+git checkout main
+git pull --ff-only
+git merge --squash feat/my-feature
+git commit -m "feat: ..."   # 按 commit-message.md 生成
+git push origin main
+```
+
+GitLab MR：合并时勾选 **Squash commits when merging**，合并后删除源分支。
+
+不要使用：
+
+- `git merge --no-ff` 产生的 merge commit
+- rebase merge 把多条过程提交带进 `main`
+- 直接在 `main` 上开发
 
 ## Typical Feature Workflow
 
@@ -70,10 +86,10 @@ git rebase -i origin/main   # squash fixup commits, reword if needed
 # 4. Push (force-with-lease since we rebased)
 git push --force-with-lease origin feat/my-feature
 
-# 5. Create PR, get review, merge via squash or rebase merge
+# 5. Create PR, merge with squash (one branch → one commit)
 
 # 6. Clean up
 git checkout main
-git pull --rebase
+git pull --ff-only
 git branch -d feat/my-feature
 ```

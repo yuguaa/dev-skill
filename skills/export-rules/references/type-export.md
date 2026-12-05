@@ -1,4 +1,4 @@
-# 类型导出分离 — 示例
+# 类型导出 — 示例
 
 **定义处 — 直接导出**
 
@@ -15,31 +15,24 @@ export interface UserProfile {
 }
 ```
 
-**桶文件 — 类型再导出必须使用 `export type`**
-
-**Good**
+**消费方 — 从定义文件导入**
 
 ```ts
-// api/index.ts
-export * as authApi from './modules/auth'
+// Good
+import type { LoginResult, UserProfile } from '@/api/types/auth'
 
-export type { LoginResult, UserProfile } from './types/auth'
+// Bad — 经由聚合入口
+import type { LoginResult, UserProfile } from '@/api'
 ```
 
-**Bad**
+**模块转发上游类型 — 指向具体文件**
 
 ```ts
-// api/index.ts
-export * as authApi from './modules/auth'
+// Good
+export type { DeviceStats, PondSummary } from './types/device'
 
-export { LoginResult, UserProfile } from './types/auth'
+// Bad — 指向目录或聚合入口
+export type { DeviceStats, PondSummary } from './types'
 ```
 
-**模块内再导出外部类型**
-
-```ts
-// hooks/use-overview-data.ts
-import type { DeviceStats, PondSummary } from '@/api'
-
-export type { DeviceStats, PondSummary }
-```
+类型的 `export` 与 `export type` 必须分开书写，不把类型混进值导出的花括号里。

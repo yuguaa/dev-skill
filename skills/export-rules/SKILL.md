@@ -1,6 +1,6 @@
 ---
 name: export-rules
-description: 规范 TypeScript / Vue 项目中的模块导出方式，包括命名导出优先、桶导出（barrel export）组织、类型导出分离、export default 受限使用以及导出排序。在编写或修改任何 .ts / .vue 文件的 export 语句时自动应用。
+description: 规范 TypeScript / Vue 项目的模块导出方式：命名导出优先、禁止桶导出（barrel export）、类型导出分离、export default 受限、导出排序。在编写或修改任何 .ts / .vue 文件的 import / export 语句时自动应用。
 ---
 
 # 导出规则
@@ -13,21 +13,46 @@ description: 规范 TypeScript / Vue 项目中的模块导出方式，包括命�
 
 ---
 
-## 二、桶导出（Barrel Export）
+## 二、禁止桶导出（Barrel Export）
 
-当目录包含多个子模块时，必须通过 `index.ts` 统一聚合导出。根据场景选择合适的再导出形式：
+禁止通过 `index.ts` 或任何聚合文件做转发再导出：
 
-- **命名空间聚合**：`export * as xxxApi from './modules/xxx'`
-- **选择性再导出**：`export { a, b } from './file'`
-- **完整再导出**：`export * from './file'`（仅当子模块导出不会产生命名冲突时使用）
+- 禁止 `export * from './file'`
+- 禁止 `export * as xxx from './file'`
+- 禁止 `export { a, b } from './file'` 这类值导出的纯转发（类型转发见第三节）
+- 禁止为了“统一入口”新增 `index.ts`
 
-示例见 [barrel-export.md](references/barrel-export.md)
+消费方直接从定义文件导入：
+
+```ts
+// Good
+import { executeCommand } from '@/utils/execute-command'
+import type { LoginResult } from '@/api/types/auth'
+
+// Bad
+import { executeCommand } from '@/utils'
+import type { LoginResult } from '@/api'
+```
+
+目录里不要用 `index.ts` 作为入口。模块文件用有语义的文件名（如 `request/client.ts`、`config/app-config.ts`）；包对外入口由 `package.json` 的 `exports` 指向具体文件。
+
+桶导出会让依赖关系不可见、制造循环依赖、拖慢构建与冷启动、削弱 tree-shaking，并把“改一个文件”放大成“影响整层”。
 
 ---
 
-## 三、类型导出分离
+## 三、类型导出
 
-类型定义使用 `export interface` 或 `export type` 直接导出；桶文件中再导出类型时，必须使用 `export type { ... } from` 语法，与值导出分开书写。
+类型定义在定义文件直接导出。需要复用时从定义文件导入，不从目录或聚合文件再导出。
+
+模块转发上游类型时，`export type { ... } from` 必须指向具体定义文件：
+
+```ts
+// Good
+export type { LoginResult, UserProfile } from './types/auth'
+
+// Bad
+export type { LoginResult, UserProfile } from './types'
+```
 
 示例见 [type-export.md](references/type-export.md)
 
@@ -55,11 +80,5 @@ description: 规范 TypeScript / Vue 项目中的模块导出方式，包括命�
 1. **常量 / 变量导出**
 2. **函数导出**
 3. **类型导出**（`export type` / `export interface`）
-
-桶文件（`index.ts`）中的再导出排列顺序：
-
-1. **命名空间再导出**（`export * as`）
-2. **值再导出**（`export { ... } from` / `export * from`）
-3. **类型再导出**（`export type { ... } from`）
 
 示例见 [export-order.md](references/export-order.md)

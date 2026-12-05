@@ -9,18 +9,14 @@ commands 或 rules 分发逻辑。安装、列出和同步都交给 `skills` CLI
 
 目前仓库包含：
 
-- `code-convergence-and-abstraction-boundary`
+- `ai-chat-ui`
 - `export-rules`
 - `file-naming`
+- `frontend-ui-review`
 - `git`
 - `git-commit`
 - `import-rules`
-- `less-nesting`
-- `review-code-quality`
-- `scss-nesting`
-- `shadcn-vue`
-- `vue-page-structure`
-- `vue3-vue-file-template`
+- `ui-diagnosis`
 
 ## 安装
 
@@ -39,7 +35,7 @@ npx skills add https://github.com/yuguaa/dev-skill.git --skill '*' --agent codex
 只安装某一个 Skill：
 
 ```bash
-npx skills add https://github.com/yuguaa/dev-skill.git --skill review-code-quality --agent codex -y
+npx skills add https://github.com/yuguaa/dev-skill.git --skill frontend-ui-review --agent codex -y
 ```
 
 使用复制模式安装：
@@ -65,7 +61,7 @@ npx skills add . --skill '*' --agent codex --copy -y --full-depth
 安装单个本地 Skill：
 
 ```bash
-npx skills add . --skill review-code-quality --agent codex --copy -y --full-depth
+npx skills add . --skill frontend-ui-review --agent codex --copy -y --full-depth
 ```
 
 ## 仓库结构
@@ -77,7 +73,7 @@ npx skills add . --skill review-code-quality --agent codex --copy -y --full-dept
 └── skills/
     ├── git/
     ├── git-commit/
-    ├── review-code-quality/
+    ├── frontend-ui-review/
     └── ...
 ```
 

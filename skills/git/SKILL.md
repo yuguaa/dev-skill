@@ -1,6 +1,6 @@
 ---
 name: git
-description: Git 工作流、提交规范、中文 Conventional Commits 提交信息生成与常见命令速查。适用于 commit、branch、rebase、undo、conflict 等所有 git 相关问题。
+description: Git 工作流、提交规范、squash 合并、中文 Conventional Commits 提交信息生成与常见命令速查。适用于 commit、branch、merge、squash、rebase、undo、conflict 等所有 git 相关问题。
 ---
 
 # Git Operations Skill
@@ -8,7 +8,7 @@ description: Git 工作流、提交规范、中文 Conventional Commits 提交�
 Read the relevant reference based on the user's question:
 
 ### 1. [Workflow](references/workflow.md)
-Read when asking about branch strategy, rebase vs merge, or PR workflow.
+Read when asking about branch strategy, sync strategy, squash merge, rebase vs merge, or PR workflow.
 
 ### 2. [Commit Message](references/commit-message.md)
 Read when asking to generate a Git commit message from current changes, especially when the user wants Chinese Conventional Commits output with a title and bullet list.
