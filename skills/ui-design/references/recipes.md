@@ -1,5 +1,7 @@
 # 修复配方（可直接抄）
 
+> 示例里的 hex、渐变、阴影只用于说明结构；落地时按 [design-rules.md](design-rules.md) 和 SKILL.md 的硬规则收敛，组件只用语义 token。
+
 按术语分组。Tailwind 写法按 v3/v4 通用语法，纯 CSS 版本一并给出。数值是默认起点，项目有 token 时替换成 token。
 
 ---
