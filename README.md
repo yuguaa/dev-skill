@@ -9,7 +9,6 @@ commands 或 rules 分发逻辑。安装、列出和同步都交给 `skills` CLI
 
 目前仓库包含：
 
-- `ai-chat-ui`
 - `export-rules`
 - `file-naming`
 - `frontend-ui-review`
